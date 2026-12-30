@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #062849;
+  --color-navy: #0B3966;
+  --color-sprout: #1B8F3A;
+  --color-meadow: #2EA843;
+  --color-marigold: #D9820B;
+  --color-amber: #F5A623;
+  --color-discovery: #E85B1C;
+  --color-canvas: #F8FAFC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F8FAFC;
+    color: #0B1F36;
+  }
+
+  html.dark {
+    background-color: #020617;
+    color: #F1F5F9;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.gms-hairline {
+  border-color: rgba(11, 57, 102, 0.1);
+}
+
+.dark .gms-hairline {
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.gms-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 57, 102, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 57, 102, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .gms-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+.gms-contour-paper {
+  background-color: #F7F9FB;
+  background-image: radial-gradient(rgba(11, 57, 102, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .gms-contour-paper {
+  background-color: #0B1220;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

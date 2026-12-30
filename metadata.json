@@ -1,0 +1,6 @@
+{
+  "name": "Grow My School",
+  "description": "A creative multi-school management ecosystem combining an interactive public school website, admission CRM, enterprise ERP, student, parent, and teacher portals, super admin SaaS console, and Gemini-powered AI school intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

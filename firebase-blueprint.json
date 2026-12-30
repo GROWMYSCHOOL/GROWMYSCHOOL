@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user account preferences without PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "activeSchoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeRole": { "type": "string", "enum": ["super_admin", "school_admin", "principal", "teacher", "student", "parent", "accountant", "librarian", "transport_manager"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "activeSchoolId", "activeRole", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII document strictly accessible to owner and super admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Tenant school configuration in the multi-school SaaS ecosystem",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "board": { "type": "string", "maxLength": 40 },
+        "plan": { "type": "string", "enum": ["Seed", "Sprout", "Universe", "Enterprise"] },
+        "status": { "type": "string", "enum": ["active", "trial", "paused"] },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "domain": { "type": "string", "maxLength": 120 },
+        "studentCount": { "type": "integer" },
+        "teacherCount": { "type": "integer" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "code", "city", "board", "plan", "status", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "SchoolMember": {
+      "title": "SchoolMember",
+      "description": "Tenant membership and role assignment",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["school_admin", "principal", "teacher", "student", "parent", "accountant", "librarian", "transport_manager"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "schoolId", "role", "displayName", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student record scoped to a single school tenant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "admissionNo": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "rollNo": { "type": "string", "maxLength": 16 },
+        "house": { "type": "string", "maxLength": 40 },
+        "attendancePct": { "type": "number" },
+        "feeStatus": { "type": "string", "enum": ["Paid", "Partial", "Due", "Pending"] },
+        "gpa": { "type": "number" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "admissionNo", "name", "grade", "section", "feeStatus", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "Teacher and staff record scoped to a single school tenant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "empId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Active", "On Leave", "Inactive"] },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "empId", "name", "department", "roleTitle", "status", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Admission lead and CRM follow-up record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "stage": { "type": "string", "enum": ["New Lead", "Tour Scheduled", "Test Pending", "Interview", "Offered", "Confirmed", "Waitlisted"] },
+        "followUpDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "studentName", "grade", "parentName", "stage", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "ErpRecord": {
+      "title": "ErpRecord",
+      "description": "Unified operational record for ERP, portal, LMS, library, transport, fee, notice, and event modules",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "module": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolId", "module", "title", "status", "ownerUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "User" }, "description": "User preferences" },
+    "/users/{uid}/private/info": { "schema": { "$ref": "UserPrivate" }, "description": "Private PII" },
+    "/schools/{schoolId}": { "schema": { "$ref": "School" }, "description": "Tenant school documents" },
+    "/schools/{schoolId}/members/{uid}": { "schema": { "$ref": "SchoolMember" }, "description": "Tenant RBAC membership" },
+    "/schools/{schoolId}/students/{studentId}": { "schema": { "$ref": "Student" }, "description": "Students per school" },
+    "/schools/{schoolId}/staff/{staffId}": { "schema": { "$ref": "Staff" }, "description": "Staff per school" },
+    "/schools/{schoolId}/enquiries/{enquiryId}": { "schema": { "$ref": "Enquiry" }, "description": "Admission CRM enquiries" },
+    "/schools/{schoolId}/records/{recordId}": { "schema": { "$ref": "ErpRecord" }, "description": "Operational module records" }
+  }
+}
